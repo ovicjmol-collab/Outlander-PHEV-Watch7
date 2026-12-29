@@ -30,7 +30,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -q Outlander_PHEV_Watch7_CloudBuild.zip -d project
+          unzip -q Outlander_PHEV_Watch7_V2_functional_source.zip -d project
           find project -name settings.gradle.kts -print
 
       - name: Build APK
