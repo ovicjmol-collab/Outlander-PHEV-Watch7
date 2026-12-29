@@ -1,4 +1,5 @@
-name: Build Outlander Watch Face
+
+name: Build Outlander Watch Face V3
 
 on:
   workflow_dispatch:
@@ -22,15 +23,14 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Extract project
+      - name: Extract V3 project
         run: |
-          unzip -q Outlander_PHEV_Watch7_V2_functional_source.zip -d project
+          unzip -q Outlander_PHEV_Watch7_V3_source.zip -d project
           find project -name settings.gradle.kts -print
 
       - name: Build APK
@@ -42,5 +42,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Outlander-Watch7-APK
+          name: Outlander-Watch7-V3-APK
           path: project/**/build/outputs/apk/debug/*.apk
