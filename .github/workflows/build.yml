@@ -1,4 +1,5 @@
-name: Build Outlander Watch Face V5
+
+name: Build Outlander Watch Face V6
 
 on:
   workflow_dispatch:
@@ -27,19 +28,19 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract V5 project
+      - name: Extract V6 project
         run: |
-          unzip -q Outlander_PHEV_Watch7_V5_source.zip -d project
+          unzip -q Outlander_PHEV_Watch7_V6_source.zip -d project
           find project -name settings.gradle.kts -print
 
       - name: Build APK
         run: |
-          PROJECT_DIR=$(dirname "$(find project -name settings.gradle.kts -print -quit)")
+          PROJECT_DIR="$(dirname "$(find project -name settings.gradle.kts -print -quit)")"
           cd "$PROJECT_DIR"
           gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Outlander-Watch7-V5-APK
+          name: Outlander-Watch7-V6-APK
           path: project/**/build/outputs/apk/debug/*.apk
